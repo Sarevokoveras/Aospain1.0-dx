@@ -176,7 +176,7 @@ Dim bump_map_powa As Boolean
 
 
 
-#Const HARDCODED = False 'True ' == MÁS FPS ^^
+#Const HARDCODED = False 'True ' == MS FPS ^^
 
 
 
@@ -506,7 +506,7 @@ Public Sub Engine_Init()
     ' (MinXBorder/MaxXBorder son Byte; ScaleWidth/64 puede dar valores invalidos).
 
     
-    'partículas
+    'partculas
     D3DDevice.SetRenderState D3DRS_POINTSIZE, Engine_FToDW(2)
     D3DDevice.SetTextureStageState 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE
     D3DDevice.SetRenderState D3DRS_POINTSPRITE_ENABLE, 1
@@ -673,7 +673,7 @@ Private Sub Geometry_Create_Box(ByRef verts() As TLVERTEX, ByRef dest As RECT, B
                                 Optional ByRef Textures_Width As Long, Optional ByRef Textures_Height As Long, Optional ByVal angle As Single)
 '**************************************************************
 'Author: Aaron Perkins
-'Modified by Juan Martín Sotuyo Dodero
+'Modified by Juan Martn Sotuyo Dodero
 'Last Modify Date: 11/17/2002
 '
 ' * v1      * v3
@@ -782,7 +782,7 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, ByVal des
 'Author: Aaron Perkins
 'Last Modify Date: 5/15/2003
 'Copies the Textures allowing resizing
-'Modified by Juan Martín Sotuyo Dodero
+'Modified by Juan Martn Sotuyo Dodero
 '**************************************************************
     Static src_rect As RECT
     Static dest_rect As RECT
@@ -833,9 +833,9 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, ByVal des
     D3DDevice.SetTexture 0, d3dTextures.texture
     
     If alpha_blend Then
-       'Set Rendering for alphablending
-        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
-        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
+       'Set Rendering for normal texture alpha/colorkey blending
+        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
+        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
     End If
     
     'Draw the triangles that make up our square Textures
@@ -853,7 +853,7 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, ByVal dest_x As In
                                             ByVal src_height As Integer, ByRef rgb_list() As Long, ByVal src_x As Integer, _
                                             ByVal src_y As Integer, Optional ByVal alpha_blend As Boolean, Optional ByVal angle As Single)
 '**************************************************************
-'Author: Juan Martín Sotuyo Dodero
+'Author: Juan Martn Sotuyo Dodero
 'Last Modify Date: 2/12/2004
 'Just copies the Textures
 '**************************************************************
@@ -906,9 +906,9 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, ByVal dest_x As In
     D3DDevice.SetTexture 0, d3dTextures.texture
     
     If alpha_blend Then
-       'Set Rendering for alphablending
-        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
-        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
+       'Set Rendering for normal texture alpha/colorkey blending
+        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
+        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
     End If
     
     'Draw the triangles that make up our square Textures
