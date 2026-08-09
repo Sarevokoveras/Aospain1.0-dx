@@ -833,9 +833,9 @@ Private Sub Device_Box_Textured_Render_Advance(ByVal grhindex As Long, ByVal des
     D3DDevice.SetTexture 0, d3dTextures.texture
     
     If alpha_blend Then
-       'Set Rendering for alphablending
-        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
-        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
+       'Set Rendering for normal texture alpha/colorkey blending
+        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
+        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
     End If
     
     'Draw the triangles that make up our square Textures
@@ -906,9 +906,9 @@ Public Sub Device_Box_Textured_Render(ByVal grhindex As Long, ByVal dest_x As In
     D3DDevice.SetTexture 0, d3dTextures.texture
     
     If alpha_blend Then
-       'Set Rendering for alphablending
-        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_ONE
-        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_ONE
+       'Set Rendering for normal texture alpha/colorkey blending
+        D3DDevice.SetRenderState D3DRS_SRCBLEND, D3DBLEND_SRCALPHA
+        D3DDevice.SetRenderState D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA
     End If
     
     'Draw the triangles that make up our square Textures
